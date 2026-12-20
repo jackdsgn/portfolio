@@ -130,7 +130,7 @@ window.PROJECTS = [
   },
   {
     slug: 'informativo', mundo: 'interface', fase: true,
-    titulo: 'Informativo do Cooperado', linhas: ['Informativo do', 'Cooperado'], cliente: 'Unimed Uberlândia', ano: 2024, tipo: 'Plataforma web',
+    titulo: 'Informativo do Cooperado', cliente: 'Unimed Uberlândia', ano: 2024, tipo: 'Plataforma web',
     resumo: 'O informativo dos médicos cooperados saiu de um PDF enviado por WhatsApp e virou uma plataforma web. Pela primeira vez foi possível medir acesso e interesse por assunto.',
     impacto: 'Um PDF enviado por WhatsApp virou uma plataforma que, pela primeira vez, mede o que os médicos leem.',
     papel: ['Web design', 'UX/UI design'],

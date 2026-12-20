@@ -51,7 +51,7 @@ function apontarCapa(slug) {
   globoNome.classList.toggle('on', !!slug);
   $('#cursor').classList.toggle('is-hover', !!slug);
 }
-import('./globo.js?v=30')
+import('./globo.js?v=31')
   .then((m) => m.criarGlobo({ palco, canvas: $('#globo'), esperar: true, aoApontar: apontarCapa, aoAbrir: (slug) => openSheet(slug) }))
   .then((g) => { globo = g; if (globoJa) g.iniciar(); })
   .catch((e) => console.warn('Globo indisponível:', e));
