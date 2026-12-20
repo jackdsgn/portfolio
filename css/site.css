@@ -343,3 +343,69 @@ html.leaving body{opacity:0;transition:opacity .4s var(--ease)}
 
 /* no toque não há hover: os cards ficam acesos */
 @media (hover:none){.tile-in{filter:none}}
+
+/* ---------- Ilustrações (kit Bento, redesenhadas na paleta) ---------- */
+.ilus{border:1px solid var(--line);border-radius:var(--r-lg);background:linear-gradient(180deg,var(--bg-2),var(--bg));overflow:hidden;margin-bottom:10px}
+.ilus svg{display:block;width:100%;height:auto}
+.ilus .i-grid{stroke:var(--line);stroke-width:1}
+.ilus .i-line,.ilus .i-route{fill:none;stroke:var(--line-2);stroke-width:1.5}
+.ilus .i-route{stroke-dasharray:4 6}
+.ilus .i-draw{fill:none;stroke:var(--sig);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+.ilus .i-node{fill:var(--bg);stroke:var(--ink-2);stroke-width:1.5}
+.ilus .i-end{fill:var(--sig)}
+.ilus .i-tag rect{fill:var(--bg-3);stroke:var(--line-2)}
+.ilus .i-tag text{font:500 11px var(--mono);fill:var(--ink);text-anchor:middle}
+.ilus .i-cur{fill:var(--ink);stroke:var(--bg);stroke-width:1.2;stroke-linejoin:round}
+.ilus .i-dot{fill:var(--line-2)}
+.ilus .i-win{fill:none;stroke:var(--line)}
+.ilus .i-tile{fill:var(--bg-3);stroke:var(--line)}
+.ilus .i-sel{fill:var(--bg-4);stroke:var(--ink-2);stroke-width:1.5}
+.ilus .i-wave{fill:none;stroke:var(--sig);stroke-width:2;stroke-linecap:round}
+.ilus .i-bar{fill:var(--bg-3);stroke:var(--line-2)}
+.ilus .i-ico{fill:none;stroke:var(--mute);stroke-width:1.5}
+.ilus .i-on{fill:var(--ink)}
+.ilus .i-orbit{fill:none;stroke:var(--line-2);stroke-dasharray:3 5}
+.ilus .i-face{fill:var(--bg-4)}.ilus .i-face2{fill:var(--bg-3)}.ilus .i-face3{fill:var(--bg-2)}
+.ilus .i-screen{fill:var(--bg-3);stroke:var(--line)}
+.ilus .i-play{fill:var(--bg-4);stroke:var(--line-2)}
+.ilus .i-tri{fill:var(--ink)}
+.ilus .i-track{stroke:var(--line-2);stroke-width:2;stroke-linecap:round}
+.ilus .i-prog{stroke:var(--sig);stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.ilus .i-key{fill:var(--bg);stroke:var(--ink-2);stroke-width:1.5}
+.ilus .i-head line{stroke:var(--ink);stroke-width:1.5}.ilus .i-head circle{fill:var(--ink)}
+.ilus .i-head{transform:translateX(240px)}
+.ilus .i-globe{fill:var(--ink-2)}
+.ilus .i-arc{fill:none;stroke:var(--line-2)}
+.ilus .i-sat{transform-origin:160px 112px}
+
+@media (prefers-reduced-motion:no-preference){
+  .ilus:not(.on) .i-draw,.ilus:not(.on) .i-prog{stroke-dashoffset:1}
+  .ilus:not(.on) .i-cur,.ilus:not(.on) .i-tag,.ilus:not(.on) .i-end{opacity:0}
+  .ilus:not(.on) .i-head{transform:translateX(0)}
+  .ilus.on .i-draw{animation:i-draw 1.4s var(--ease) both}
+  .ilus.on .i-prog{animation:i-draw 1.8s var(--ease-io) both}
+  .ilus.on .i-head{animation:i-head 1.8s var(--ease-io) both}
+  .ilus.on .i-end{animation:i-pop .5s var(--ease) 1.1s both}
+  .ilus.on .i-tag{animation:i-up .6s var(--ease) 1.2s both}
+  .ilus.on .i-cur{animation:i-cur .9s var(--ease) 1.3s both}
+  .ilus.on .i-comp{animation:i-lift 1s var(--ease) .2s both;transform-box:fill-box;transform-origin:center}
+  .ilus.on .i-on{animation:i-pop .5s var(--ease) .9s both;transform-box:fill-box;transform-origin:center}
+  .ilus.on .i-sat{animation:i-orb 2.4s var(--ease-io) .3s both}
+}
+@keyframes i-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes i-head{from{transform:translateX(0)}to{transform:translateX(240px)}}
+@keyframes i-pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes i-up{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@keyframes i-cur{from{opacity:0;translate:18px 22px}to{opacity:1;translate:0 0}}
+@keyframes i-lift{0%{transform:translateY(46px) scale(.9);opacity:0}60%{opacity:1}100%{transform:none}}
+@keyframes i-orb{from{transform:scaleY(.2885) rotate(-360deg) scaleY(3.4667)}to{transform:scaleY(.2885) rotate(0deg) scaleY(3.4667)}}
+.ilus .i-end{transform-box:fill-box;transform-origin:center}
+
+.contact .ilus-map{margin:0;align-self:end}
+@media (min-width:1081px){
+  .contact{grid-template-columns:minmax(0,1fr) minmax(360px,520px);column-gap:clamp(40px,6vw,120px)}
+  .contact>.label,.contact>.contact-title{grid-column:1/-1}
+  .contact>.contact-lede,.contact>.contact-mail,.contact>.contact-links{grid-column:1}
+  .contact>.ilus-map{grid-column:2;grid-row:3/span 3}
+}
+@media (max-width:1080px){.contact .ilus-map{max-width:520px}}

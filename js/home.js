@@ -51,7 +51,7 @@ function apontarCapa(slug) {
   globoNome.classList.toggle('on', !!slug);
   $('#cursor').classList.toggle('is-hover', !!slug);
 }
-import('./globo.js?v=31')
+import('./globo.js?v=32')
   .then((m) => m.criarGlobo({ palco, canvas: $('#globo'), esperar: true, aoApontar: apontarCapa, aoAbrir: (slug) => openSheet(slug) }))
   .then((g) => { globo = g; if (globoJa) g.iniciar(); })
   .catch((e) => console.warn('Globo indisponível:', e));
@@ -153,7 +153,17 @@ onTick(() => {
 const story = $('#story');
 story.innerHTML = story.textContent.trim().split(/\s+/).map((w) => `<span class="w">${esc(w)}</span>`).join(' ');
 $('#brandsRow').innerHTML = [...P.marcas, ...P.marcas].map((m, i) => `<span${i >= P.marcas.length ? ' aria-hidden="true"' : ''}>${esc(m)}</span>`).join('');
-$('#skills').innerHTML = P.disciplinas.map((d, i) => `<div class="skill"><small>${String(i + 1).padStart(2, '0')}</small><h3>${esc(d.nome)}</h3><p>${esc(d.texto)}</p></div>`).join('');
+$('#skills').innerHTML = P.disciplinas.map((d, i) => `<div class="skill">${window.ILUS && ILUS[d.nome] ? `<div class="ilus">${ILUS[d.nome]}</div>` : ''}<small>${String(i + 1).padStart(2, '0')}</small><h3>${esc(d.nome)}</h3><p>${esc(d.texto)}</p></div>`).join('');
+if (window.ILUS && $('#contactMap')) $('#contactMap').innerHTML = ILUS.contato;
+/* As ilustrações tocam uma vez ao entrar na tela e de novo no hover */
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: 0.45 });
+  $$('.ilus').forEach((el) => io.observe(el));
+} else $$('.ilus').forEach((el) => el.classList.add('on'));
+$$('.skill, .contact').forEach((c) => c.addEventListener('mouseenter', () => {
+  const il = $('.ilus.on', c); if (!il || reduce) return;
+  il.classList.toggle('on', false); void il.offsetWidth; il.classList.add('on');
+}));
 $('#tools').innerHTML = P.ferramentas.map((f) => `<li>${esc(f)}</li>`).join('');
 
 /* ---------- Contato ---------- */
