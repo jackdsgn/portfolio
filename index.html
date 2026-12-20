@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jose Jackson · UX/UI e Product Designer</title>
+<meta name="claude:search" content="Portfólio de Jose Jackson, UX/UI e Product Designer. Site escuro em grafite, osso e verde-limão, com um globo 3D feito das capas dos projetos que gira e responde ao mouse. Dá para abrir cada projeto em uma ficha, ver a lista completa e entrar em contato. Também: site pessoal, portfólio de design, cases de UX/UI.">
+<meta name="description" content="Portfólio de Jose Jackson, UX/UI e Product Designer em Uberlândia. Pesquisa, interface e movimento para apps, sites e plataformas.">
+<meta name="theme-color" content="#141311">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -10 42 60'%3E%3Crect x='-12' y='-10' width='42' height='60' rx='9' fill='%23141311'/%3E%3Cpath fill='%23EDE6D6' d='M8.27 40.23C6.55 40.23 4.98 39.88 3.53 39.17 2.09 38.46.91 37.45 0 36.16L4.52 31.44C4.99 32.07 5.5 32.54 6.05 32.87 6.6 33.19 7.18 33.36 7.81 33.36 8.72 33.36 9.42 33.12 9.92 32.64 10.41 32.15 10.66 31.44 10.66 30.48V0H17.45V31.31C17.45 34.14 16.64 36.33 15.04 37.89 13.43 39.45 11.18 40.23 8.27 40.23Z'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Jose Jackson · UX/UI e Product Designer">
+<meta property="og:description" content="Pesquisa, interface e movimento para apps, sites e plataformas.">
+<meta property="og:image" content="https://jackdsgn.com.br/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://jackdsgn.com.br/">
+<link rel="canonical" href="https://jackdsgn.com.br/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/site.css?v=30">
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.169.0/build/three.module.min.js"}}</script>
+<link rel="modulepreload" href="https://unpkg.com/three@0.169.0/build/three.module.min.js">
+<script>try{if(!/[?&]intro\b/.test(location.search)&&localStorage.getItem('jack:vista'))document.documentElement.classList.add('seen')}catch(e){}</script>
+</head>
+<body class="is-loading page-home">
+<a class="skip" href="#projetos">Pular para os projetos</a>
+
+<!-- Abertura: a logo JACK monta, a cortina sobe -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-logo" id="loaderLogo"></div>
+  <div class="loader-foot">
+    <span class="loader-count"><b id="loaderCount">000</b>%</span>
+    <button type="button" class="loader-skip" id="loaderSkip">Pular</button>
+  </div>
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-ring"><em id="cursorLabel"></em></span><span class="cursor-dot"></span></div>
+<div class="gh-nome" id="globoNome" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#topo" id="navLogo" aria-label="Jose Jackson, voltar ao início"></a>
+  <nav aria-label="Principal">
+    <ul class="nav-links">
+      <li><a href="projetos.html">Projetos</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a class="nav-cta" href="projetos.html" data-magnetic>Todos os projetos <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+
+<main id="topo">
+  <!-- HERO: globo com as capas dos projetos (js/globo.js) -->
+  <section class="gh" id="hero" aria-labelledby="heroTitle">
+    <div class="gh-painel" id="palco">
+      <canvas id="globo" aria-hidden="true"></canvas>
+      <div class="gh-txt">
+        <h1 class="hero-title" id="heroTitle" aria-label="Design que desperta desejo.">
+          <span class="ht-line" data-prox>Design que</span>
+          <span class="ht-line" data-prox>desperta</span>
+          <span class="ht-line" data-prox>desejo.</span>
+        </h1>
+        <div class="gh-pe">
+          <p><b>Pesquisa, interface e movimento</b> para criar apps, sites e plataformas que inspiram confiança e destravam o crescimento do seu negócio.</p>
+          <div class="gh-ac">
+            <a class="btn btn-lime" href="#projetos" data-magnetic>Ver projetos <span class="arr" aria-hidden="true">↓</span></a>
+            <a class="btn" href="#contato" data-magnetic>Falar comigo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETOS: abas + lista gigante + prévia que segue o cursor -->
+  <section class="work" id="projetos" aria-labelledby="workTitle">
+    <header class="work-head">
+      <h2 class="vh" id="workTitle">Projetos</h2>
+      <div class="tabs" role="tablist" aria-label="Tipo de projeto">
+        <button type="button" role="tab" class="tab" id="tab-cliente" aria-selected="true" aria-controls="workList" data-tab="cliente">Projetos <sup id="nCliente"></sup></button>
+        <button type="button" role="tab" class="tab" id="tab-pessoal" aria-selected="false" aria-controls="workList" data-tab="pessoal" tabindex="-1">Projetos pessoais <sup id="nPessoal"></sup></button>
+      </div>
+      <p class="work-hint">Passe o mouse para ver, clique para abrir o case.</p>
+    </header>
+    <ol class="work-list" id="workList" role="tabpanel" aria-labelledby="tab-cliente"></ol>
+    <div class="work-foot">
+      <a class="all-link" href="projetos.html" data-magnetic>Ver todos os projetos <b id="nTodos"></b> <span class="arr" aria-hidden="true">→</span></a>
+    </div>
+    <div class="peek" id="peek" aria-hidden="true"><div class="peek-in"><img alt=""><video muted loop playsinline preload="none"></video></div></div>
+  </section>
+
+  <!-- SOBRE -->
+  <section class="about" id="sobre" aria-labelledby="aboutTitle">
+    <p class="label">Sobre</p>
+    <h2 class="about-title" id="aboutTitle">Antes da interface, veio o movimento.</h2>
+    <p class="about-text" id="story">Foram mais de seis anos animando marcas e aprendendo que todo movimento precisa de um motivo. Hoje eu levo esse motivo para produtos digitais: entender quem usa, desenhar o caminho e cuidar do detalhe que faz alguém seguir em frente.</p>
+    <div class="brands" aria-label="Marcas com quem trabalhei"><div class="brands-row" id="brandsRow"></div></div>
+    <div class="skills" id="skills"></div>
+    <ul class="tools" id="tools" aria-label="Ferramentas"></ul>
+  </section>
+
+  <!-- CONTATO -->
+  <section class="contact" id="contato" aria-labelledby="contactTitle">
+    <p class="label">Contato</p>
+    <h2 class="contact-title" id="contactTitle"><span class="ht-line">O próximo projeto</span><span class="ht-line">pode ser o <span class="lime">seu.</span></span></h2>
+    <p class="contact-lede">Projeto, vaga ou uma ideia que ainda não tem nome. Me conta para onde você quer ir.</p>
+    <div class="contact-mail">
+      <a href="mailto:gestaojack@hotmail.com" class="mail" data-cursor="Escrever">gestaojack@hotmail.com</a>
+      <button type="button" class="btn btn-sm" id="copyMail">Copiar e-mail</button>
+    </div>
+    <ul class="contact-links" id="contactLinks"></ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-logo" id="footLogo" aria-hidden="true"></div>
+  <p>© 2026 Jose Jackson. Desenhado e construído à mão.</p>
+  <button type="button" class="foot-top" id="backTop">Voltar ao início ↑</button>
+</footer>
+
+<!-- CASE -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-scroll" id="sheetScroll" data-lenis-prevent>
+    <button type="button" class="close sheet-close" id="closeSheet" data-cursor="Fechar" aria-label="Fechar"><i></i><i></i></button>
+    <article class="sheet-body" id="sheetBody"></article>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="js/data.js?v=30"></script>
+<script src="js/core.js?v=30"></script>
+<script src="js/home.js?v=30"></script>
+</body>
+</html>
