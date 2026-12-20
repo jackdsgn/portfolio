@@ -1,4 +1,4 @@
-/* Ilustrações das disciplinas e do contato.
+/* Ilustrações das disciplinas.
    Redesenhadas a partir do kit Bento Card, cada uma ligada a uma palavra do texto ao lado. */
 (function () {
   const cursor = (x, y) => `<path class="i-cur" transform="translate(${x} ${y})" d="M0 0 L0 15 L4 11.5 L7 18 L9.6 16.8 L6.8 10.6 L12 10.6 Z"/>`;
@@ -43,29 +43,5 @@
     <line class="i-track" x1="40" y1="166" x2="280" y2="166"/><line class="i-prog" pathLength="1" x1="40" y1="166" x2="280" y2="166"/>
     <path class="i-key" d="M76 160 l6 6 -6 6 -6 -6 Z"/><path class="i-key" d="M150 160 l6 6 -6 6 -6 -6 Z"/><path class="i-key" d="M236 160 l6 6 -6 6 -6 -6 Z"/>
     <g class="i-head"><line x1="40" y1="150" x2="40" y2="182"/><circle cx="40" cy="150" r="4"/></g></svg>`;
-
-  /* Contato: "para onde você quer ir" — mapa com origem, rota e destino */
-  let pts = '';
-  const R = 190, cx = 230, cy = 250;
-  for (let lat = -80; lat <= 80; lat += 8) {
-    for (let lon = -180; lon < 180; lon += 7) {
-      const la = lat * Math.PI / 180, lo = (lon + 20) * Math.PI / 180;
-      const z = Math.cos(la) * Math.cos(lo);
-      if (z < 0.08) continue;
-      const x = cx + R * Math.cos(la) * Math.sin(lo), y = cy - R * Math.sin(la);
-      if (y > 296 || y < 4) continue;
-      pts += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(0.7 + z * 1.1).toFixed(2)}" opacity="${(0.25 + z * 0.6).toFixed(2)}"/>`;
-    }
-  }
-  const mapa = `<svg viewBox="0 0 440 300" aria-hidden="true"><g class="i-globe">${pts}</g>
-    <path class="i-arc" d="M-10 214 Q220 118 450 150"/>
-    <path class="i-route" d="M120 206 C150 120 250 100 318 118"/>
-    <path class="i-draw" pathLength="1" d="M120 206 C150 120 250 100 318 118"/>
-    <circle class="i-node" cx="120" cy="206" r="5"/>
-    <g class="i-tag" transform="translate(76 222)"><rect width="88" height="24" rx="12"/><text x="44" y="16">você</text></g>
-    <circle class="i-end" cx="318" cy="118" r="7"/>
-    <g class="i-tag i-tag-end" transform="translate(262 72)"><rect width="112" height="24" rx="12"/><text x="56" y="16">próximo projeto</text></g>
-    ${cursor(324, 124)}</svg>`;
-
-  window.ILUS = { 'UX/UI design': jornada, 'Web design': componente, '3D interativo': tresd, 'Motion design': motion, contato: mapa };
+  window.ILUS = { 'UX/UI design': jornada, 'Web design': componente, '3D interativo': tresd, 'Motion design': motion };
 })();

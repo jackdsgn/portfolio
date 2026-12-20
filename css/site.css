@@ -374,8 +374,6 @@ html.leaving body{opacity:0;transition:opacity .4s var(--ease)}
 .ilus .i-key{fill:var(--bg);stroke:var(--ink-2);stroke-width:1.5}
 .ilus .i-head line{stroke:var(--ink);stroke-width:1.5}.ilus .i-head circle{fill:var(--ink)}
 .ilus .i-head{transform:translateX(240px)}
-.ilus .i-globe{fill:var(--ink-2)}
-.ilus .i-arc{fill:none;stroke:var(--line-2)}
 .ilus .i-sat{transform-origin:160px 112px}
 
 @media (prefers-reduced-motion:no-preference){
@@ -400,12 +398,3 @@ html.leaving body{opacity:0;transition:opacity .4s var(--ease)}
 @keyframes i-lift{0%{transform:translateY(46px) scale(.9);opacity:0}60%{opacity:1}100%{transform:none}}
 @keyframes i-orb{from{transform:scaleY(.2885) rotate(-360deg) scaleY(3.4667)}to{transform:scaleY(.2885) rotate(0deg) scaleY(3.4667)}}
 .ilus .i-end{transform-box:fill-box;transform-origin:center}
-
-.contact .ilus-map{margin:0;align-self:end}
-@media (min-width:1081px){
-  .contact{grid-template-columns:minmax(0,1fr) minmax(360px,520px);column-gap:clamp(40px,6vw,120px)}
-  .contact>.label,.contact>.contact-title{grid-column:1/-1}
-  .contact>.contact-lede,.contact>.contact-mail,.contact>.contact-links{grid-column:1}
-  .contact>.ilus-map{grid-column:2;grid-row:3/span 3}
-}
-@media (max-width:1080px){.contact .ilus-map{max-width:520px}}
