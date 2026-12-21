@@ -10,8 +10,8 @@ window.PROFILE = {
   whatsapp: { rotulo: '(34) 98425-9509', url: 'https://wa.me/5534984259509?text=' + encodeURIComponent('Oi, Jack! Vi seu portfólio e quero conversar.') },
   redes: [
     { nome: 'LinkedIn', url: 'https://www.linkedin.com/in/jose-jackson/' },
-    { nome: 'Instagram', url: 'https://www.instagram.com/jackdsgn_/' },
-    { nome: 'Motion', url: 'https://jackdsgn.github.io/' },
+    { nome: 'Instagram', url: 'https://www.instagram.com/jackdsgn__/' },
+    { nome: 'Motion', url: 'https://jackmotion.com.br/' },
   ],
   marcas: ['Blips', 'Unimed Uberlândia', 'Ideal Distribuidora', 'Dumo', 'Escola Motion Insider', 'RUBRA'],
   disciplinas: [
@@ -167,7 +167,7 @@ window.PROJECTS = [
     slug: 'jackdsgn-motion', pessoal: true, titulo: 'Jackdsgn · Motion', cliente: 'Projeto autoral', ano: 2026, tipo: 'Site',
     resumo: 'Site de motion design e direção de arte. As peças tocam no formato original, o hover desacelera o movimento e os serviços aparecem em cartões que se abrem e podem ser arrastados.',
     papel: ['Direção de arte', 'UI design', 'Motion', 'Implementação'], stack: ['HTML', 'CSS', 'JavaScript'],
-    link: { url: 'https://jackdsgn.github.io/', rotulo: 'Abrir o site' },
+    link: { url: 'https://jackmotion.com.br/', rotulo: 'Abrir o site' },
     m: { loop: true, tall: true, mobile: true, fotos: 0 },
   },
   {
